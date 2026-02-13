@@ -1,4 +1,4 @@
-# FlocCare — Wound Band-Aid (Full-Stack Prototype)
+<img width="1898" height="867" alt="image" src="https://github.com/user-attachments/assets/e4930294-0dad-4fba-8818-a823576ee183" /># FlocCare — Wound Band-Aid (Full-Stack Prototype)
 
 Upload an image of an arm with a wound; the app detects the wound and overlays a realistic band-aid. Backend: Python + FastAPI + OpenCV. Frontend: multipage site (Home, Try it, About, Contact) with a professional, colorful design.
 
@@ -25,6 +25,14 @@ FlocCare/
 ```
 
 ---
+
+#project preview
+<img width="1894" height="809" alt="image" src="https://github.com/user-attachments/assets/dc9b5544-e49f-47bf-8c2b-1d684239032d" />
+<img width="1901" height="862" alt="image" src="https://github.com/user-attachments/assets/2e46c032-e6e5-471e-ac46-0c78ead75aa8" />
+<img width="1892" height="866" alt="image" src="https://github.com/user-attachments/assets/f475cb21-c0fc-4c13-b3e4-940656591e91" />
+<img width="1898" height="867" alt="image" src="https://github.com/user-attachments/assets/cfd561c4-f303-41ae-bc5c-bb3e2eadd986" />
+
+
 
 ## Run steps
 
