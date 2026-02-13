@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Demo — FlocCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .calendar-day { width: 2.25rem; height: 2.25rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; font-size: 0.875rem; cursor: pointer; }
+    .calendar-day.available { background: #2563eb; color: white; }
+    .calendar-day.available:hover { background: #1d4ed8; }
+    .calendar-day.unavailable { color: #94a3b8; cursor: default; }
+    .calendar-day.empty { visibility: hidden; }
+    .calendar-day.selected { background: #2563eb; color: white; }
+  </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-slate-100 min-h-screen">
+  <!-- Nav -->
+  <nav class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <a href="/" class="text-lg font-bold"><span class="text-slate-600">Floc</span><span class="text-teal-600">Care</span></a>
+      <a href="/app" class="text-slate-600 hover:text-teal-600 text-sm font-medium">Try it</a>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden relative">
+      <span class="absolute top-4 right-4 text-xs text-slate-400">Powered by Calendly</span>
+
+      <div class="grid md:grid-cols-[1fr,1.1fr] min-h-[480px]">
+        <!-- Left: Meeting details -->
+        <div class="p-8 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between">
+          <div>
+            <p class="text-sm text-slate-400 mb-0.5">Rhythm Jolly</p>
+            <h1 class="text-xl font-bold text-slate-900 mb-6">Meet Team FlocCare_Demo</h1>
+            <div class="flex items-center gap-2 text-slate-500 text-sm mb-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>25 min</span>
+            </div>
+            <div class="flex items-start gap-2 text-slate-500 text-sm mb-6">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Web conferencing details provided upon confirmation.</span>
+            </div>
+            <p class="text-slate-700 text-sm mb-4">Thank you for scheduling a call to know more about FlocCare.</p>
+            <p class="text-slate-700 text-sm">Speak soon!<br /><strong>Best, Team FlocCare</strong></p>
+          </div>
+          <a href="#" class="text-sm text-blue-600 hover:underline mt-6 inline-block">Cookie settings</a>
+        </div>
+
+        <!-- Right: Date & time -->
+        <div class="p-8">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Select a Date & Time</h2>
+          <div class="flex items-center justify-between mb-4">
+            <button type="button" id="prevMonth" class="p-1.5 rounded hover:bg-slate-100 text-slate-600" aria-label="Previous month">&larr;</button>
+            <span id="monthYear" class="font-medium text-slate-900">February 2026</span>
+            <button type="button" id="nextMonth" class="p-1.5 rounded hover:bg-slate-100 text-slate-600" aria-label="Next month">&rarr;</button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-xs text-slate-400 font-medium mb-2">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1 text-center mb-6">
+            <!-- Filled by JS -->
+          </div>
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0h.5a2.5 2.5 0 002.5-2.5V3.935M12 12a2 2 0 100 4 2 2 0 000-4z"/></svg>
+            <label for="timezone" class="sr-only">Time zone</label>
+            <select id="timezone" class="border border-slate-200 rounded-lg px-3 py-2 text-slate-700 bg-white flex-1 max-w-xs">
+              <option>India Standard Time (IST)</option>
+              <option>Eastern Time (ET)</option>
+              <option>Pacific Time (PT)</option>
+              <option>UTC</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var monthYearEl = document.getElementById("monthYear");
+      var calendarGrid = document.getElementById("calendarGrid");
+      var prevBtn = document.getElementById("prevMonth");
+      var nextBtn = document.getElementById("nextMonth");
+
+      var state = { year: 2026, month: 1 };
+      var availableDates = [12, 13, 16, 17, 18, 19, 20, 23, 24, 25, 26, 27];
+
+      function render() {
+        var d = new Date(state.year, state.month, 1);
+        var monthName = d.toLocaleString("default", { month: "long" });
+        monthYearEl.textContent = monthName + " " + state.year;
+
+        var firstDay = (d.getDay() + 6) % 7;
+        var daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
+        var cells = [];
+        for (var i = 0; i < firstDay; i++) cells.push({ empty: true });
+        for (var day = 1; day <= daysInMonth; day++) {
+          cells.push({ day: day, available: availableDates.indexOf(day) !== -1 });
+        }
+        calendarGrid.innerHTML = cells.map(function (c) {
+          if (c.empty) return "<span class=\"calendar-day empty\">·</span>";
+          var cls = "calendar-day " + (c.available ? "available" : "unavailable");
+          return "<button type=\"button\" class=\"" + cls + "\" data-day=\"" + c.day + "\">" + c.day + "</button>";
+        }).join("");
+
+        calendarGrid.querySelectorAll(".calendar-day.available").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            calendarGrid.querySelectorAll(".calendar-day.selected").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+          });
+        });
+      }
+
+      prevBtn.addEventListener("click", function () {
+        state.month--;
+        if (state.month < 0) { state.month = 11; state.year--; }
+        render();
+      });
+      nextBtn.addEventListener("click", function () {
+        state.month++;
+        if (state.month > 11) { state.month = 0; state.year++; }
+        render();
+      });
+
+      render();
+    })();
+
+    if (window.location.protocol === "file:") {
+      document.querySelectorAll('a[href="/"]').forEach(function (a) { a.setAttribute("href", "index.html"); });
+      document.querySelectorAll('a[href="/app"]').forEach(function (a) { a.setAttribute("href", "app.html"); });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Root convenience: install from backend/ for the app
+-r backend/requirements.txt

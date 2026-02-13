@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — FlocCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/" class="nav-logo">FlocCare</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/app">Try it</a></li>
+        <li><a href="/about" class="active">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="main content-page">
+      <header class="page-header">
+        <h1 class="page-title">About FlocCare</h1>
+        <p class="page-desc">
+          Smart wound visualization for telemedicine and patient education.
+        </p>
+      </header>
+
+      <div class="content-block">
+        <h2>Our mission</h2>
+        <p>
+          FlocCare helps clinicians and patients visualize wound care at a
+          glance. By uploading a simple photo of an arm with a wound, you get an
+          instant overlay of how a band-aid would look—supporting remote
+          consultations, follow-up instructions, and patient understanding.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>How it works</h2>
+        <p>
+          We use computer vision to detect wound-like regions in the image
+          (color and shape), estimate the wound’s size and orientation, and
+          overlay a realistic band-aid with soft edges and a light shadow. The
+          result is a natural-looking preview you can download and share.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>Who it’s for</h2>
+        <p>
+          Telehealth providers, nurses, and educators can use FlocCare to show
+          patients where and how to apply a band-aid. It’s a prototype meant for
+          demonstration and feedback—not a substitute for professional medical
+          advice.
+        </p>
+      </div>
+
+      <div class="content-block content-block--cta">
+        <a href="/app" class="btn btn-cta">Try FlocCare</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <a href="/" class="site-footer-logo">FlocCare</a>
+        <ul class="site-footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/app">Try it</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+        <p class="site-footer-copy">© FlocCare. Prototype for demonstration.</p>
+      </div>
+    </footer>
+  </body>
+</html>

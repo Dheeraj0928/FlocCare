@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlocCare — AI-Powered Smart Wound Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a' },
+            medical: { blue: '#0ea5e9', teal: '#0d9488' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; color: #fff; background: #0d9488; transition: background 0.2s; }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; color: #334155; background: #fff; border: 1px solid #cbd5e1; transition: background 0.2s; }
+    .btn-secondary:hover { background: #f8fafc; }
+    .typewriter-cursor {
+      display: inline-block;
+      font-weight: bold;
+      color: #0d9488;
+      animation: typewriter-blink 0.7s step-end infinite;
+      margin-left: 2px;
+    }
+    @keyframes typewriter-blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-teal-50/30 scroll-smooth">
+  <!-- Sticky Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur border-b border-teal-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="text-xl font-bold text-teal-600">FlocCare</a>
+        <div class="hidden md:flex items-center gap-8 flex-1 justify-center">
+          <a href="#use-cases" class="text-slate-600 hover:text-teal-600 font-medium">Use Cases</a>
+          <a href="#features" class="text-slate-600 hover:text-teal-600 font-medium">Features</a>
+          <a href="#pricing" class="text-slate-600 hover:text-teal-600 font-medium">Pricing</a>
+          <a href="/contact" class="text-slate-600 hover:text-teal-600 font-medium">Careers</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/signin" class="btn-secondary text-sm py-2 px-4 nav-signin">Sign In</a>
+          <a href="/request-demo" class="btn-primary text-sm py-2 px-5 nav-demo">Request Demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-50 via-cyan-50/80 to-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-tight min-h-[1.2em]">
+        <span id="hero-typewriter" data-text="Personalise Healthcare Communications with AI"></span><span class="typewriter-cursor" id="hero-cursor">|</span>
+      </h1>
+      <p class="mt-6 text-xl text-slate-600 max-w-2xl mx-auto">
+        Smart wound care visualization and patient engagement powered by computer vision. Help clinicians and patients see care outcomes before they happen.
+      </p>
+      <a href="/app" class="mt-10 inline-flex btn-primary text-lg hero-demo">Try it</a>
+      <div class="mt-16 pt-12 border-t border-teal-200/60">
+        <p class="text-sm font-medium text-teal-700/80 uppercase tracking-wider mb-6">Trusted by healthcare innovators</p>
+        <div class="flex flex-wrap items-center justify-center gap-10 text-teal-600/70 font-semibold">
+          <span>Tech Partner</span>
+          <span>Health Systems</span>
+          <span>Telehealth</span>
+          <span>Pharma</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Use Cases Zig-Zag -->
+  <section id="use-cases" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-6xl mx-auto space-y-32">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="p-6 rounded-2xl bg-teal-50/60 border border-teal-100/80">
+          <h2 class="text-3xl font-bold text-slate-900">Hyper-personalise B2C patient outreach</h2>
+          <p class="mt-4 text-lg text-slate-600">Show patients exactly how wound care will look. Upload a photo, get an instant band-aid overlay—improving adherence and reducing follow-up calls.</p>
+          <a href="/app" class="mt-6 inline-flex text-teal-600 font-semibold hover:underline">Try it free →</a>
+        </div>
+        <div class="rounded-2xl overflow-hidden aspect-video bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80" alt="Wound visualization demo" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1 rounded-2xl overflow-hidden aspect-video bg-slate-100">
+          <img src="/images/Medical%20innovation%20outreach.jpg" alt="Medical innovation outreach" class="w-full h-full object-cover" />
+        </div>
+        <div class="order-1 md:order-2 p-6 rounded-2xl bg-cyan-50/60 border border-cyan-100/80">
+          <h2 class="text-3xl font-bold text-slate-900">Medical innovation outreach</h2>
+          <p class="mt-4 text-lg text-slate-600">Integrate AI-powered wound visualization into telemedicine and clinical workflows. Scalable, fast, and built for regulatory-conscious teams.</p>
+          <a href="/about" class="mt-6 inline-flex text-teal-600 font-semibold hover:underline">Learn more →</a>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="p-6 rounded-2xl bg-teal-50/60 border border-teal-100/80">
+          <h2 class="text-3xl font-bold text-slate-900">Engage consumers with clear outcomes</h2>
+          <p class="mt-4 text-lg text-slate-600">Higher completion rates and better patient understanding. FlocCare turns abstract care instructions into a visual “after” image—so patients know what to expect.</p>
+          <a href="/app" class="mt-6 inline-flex text-teal-600 font-semibold hover:underline">See the app →</a>
+        </div>
+        <div class="rounded-2xl overflow-hidden aspect-video bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80" alt="Consumer engagement" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features Grid -->
+  <section id="features" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-cyan-50/50 to-teal-50/50">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-slate-900 text-center mb-4">Features</h2>
+      <p class="text-slate-600 text-center max-w-2xl mx-auto mb-16">Everything you need for smart wound care visualization and compliant patient communication.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-md border border-teal-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200">
+          <div class="w-12 h-12 rounded-lg bg-teal-200 flex items-center justify-center text-teal-700 font-bold">1</div>
+          <h3 class="mt-4 font-semibold text-slate-900">Wound detection</h3>
+          <p class="mt-2 text-slate-600 text-sm">AI finds wound regions from a single photo. Works across skin tones and lighting.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border border-cyan-100 hover:border-cyan-200 hover:shadow-lg transition-all duration-200">
+          <div class="w-12 h-12 rounded-lg bg-cyan-200 flex items-center justify-center text-cyan-800 font-bold">2</div>
+          <h3 class="mt-4 font-semibold text-slate-900">Realistic overlay</h3>
+          <p class="mt-2 text-slate-600 text-sm">Band-aid placed with correct scale, rotation, and soft blending so it looks natural.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border border-teal-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200">
+          <div class="w-12 h-12 rounded-lg bg-teal-200 flex items-center justify-center text-teal-700 font-bold">3</div>
+          <h3 class="mt-4 font-semibold text-slate-900">Regulatory compliance</h3>
+          <p class="mt-2 text-slate-600 text-sm">Built for healthcare: clear disclaimers, privacy-first design, and audit-friendly flows.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border border-cyan-100 hover:border-cyan-200 hover:shadow-lg transition-all duration-200">
+          <div class="w-12 h-12 rounded-lg bg-cyan-200 flex items-center justify-center text-cyan-800 font-bold">4</div>
+          <h3 class="mt-4 font-semibold text-slate-900">50x faster</h3>
+          <p class="mt-2 text-slate-600 text-sm">Results in seconds. No manual markup. Scale to thousands of images.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border border-teal-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200">
+          <div class="w-12 h-12 rounded-lg bg-teal-200 flex items-center justify-center text-teal-700 font-bold">5</div>
+          <h3 class="mt-4 font-semibold text-slate-900">20x cost effective</h3>
+          <p class="mt-2 text-slate-600 text-sm">Reduce support and follow-up costs by showing outcomes upfront.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border border-cyan-100 hover:border-cyan-200 hover:shadow-lg transition-all duration-200">
+          <div class="w-12 h-12 rounded-lg bg-cyan-200 flex items-center justify-center text-cyan-800 font-bold">6</div>
+          <h3 class="mt-4 font-semibold text-slate-900">API & integrations</h3>
+          <p class="mt-2 text-slate-600 text-sm">REST API and optional add-ons for EHR and telehealth platforms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics & Testimonials -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-teal-600 to-cyan-600 text-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-5xl font-bold">50x Faster</p>
+          <p class="mt-2 text-teal-100">vs manual wound documentation</p>
+          <p class="mt-8 text-5xl font-bold">20x Cost Effective</p>
+          <p class="mt-2 text-teal-100">patient communication at scale</p>
+        </div>
+        <div class="bg-white/15 rounded-2xl p-8 backdrop-blur border border-white/20">
+          <p class="text-lg italic">"FlocCare helped us show patients exactly what to expect. Completion rates went up and support tickets went down."</p>
+          <p class="mt-4 font-semibold">— Healthcare innovation lead</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-teal-50/40">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-slate-900 text-center mb-4">Pricing</h2>
+      <p class="text-slate-600 text-center mb-4">Simple, transparent pricing. Toggle billing below.</p>
+      <div class="flex justify-center gap-2 mb-12">
+        <button type="button" class="px-4 py-2 rounded-lg font-medium bg-teal-600 text-white">Monthly</button>
+        <button type="button" class="px-4 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Yearly</button>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="border border-slate-200 rounded-2xl p-8 bg-white shadow-md hover:border-teal-200 hover:shadow-lg transition-all duration-200">
+          <h3 class="text-xl font-bold text-slate-900">Basic</h3>
+          <p class="mt-2 text-3xl font-bold text-slate-900">$0<span class="text-base font-normal text-slate-500">/mo</span></p>
+          <p class="mt-2 text-slate-600 text-sm">Try the app with limited usage.</p>
+          <ul class="mt-6 space-y-3 text-slate-600">
+            <li class="flex items-center gap-2">✓ 10 images / month</li>
+            <li class="flex items-center gap-2">✓ Wound detection + overlay</li>
+            <li class="flex items-center gap-2">✓ Download results</li>
+          </ul>
+          <a href="/app" class="mt-8 block text-center btn-secondary w-full">Get started</a>
+        </div>
+        <div class="border-2 border-teal-500 rounded-2xl p-8 bg-white shadow-xl relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-teal-500 text-white text-sm font-medium rounded-full">Popular</span>
+          <h3 class="text-xl font-bold text-slate-900">Pro</h3>
+          <p class="mt-2 text-3xl font-bold text-slate-900">$49<span class="text-base font-normal text-slate-500">/mo</span></p>
+          <p class="mt-2 text-slate-600 text-sm">For teams and clinics.</p>
+          <ul class="mt-6 space-y-3 text-slate-600">
+            <li class="flex items-center gap-2">✓ 500 images / month</li>
+            <li class="flex items-center gap-2">✓ API access</li>
+            <li class="flex items-center gap-2">✓ Priority support</li>
+          </ul>
+          <a href="/request-demo" class="mt-8 block text-center btn-primary w-full">Request Demo</a>
+        </div>
+        <div class="border border-slate-200 rounded-2xl p-8 bg-white shadow-md hover:border-teal-200 hover:shadow-lg transition-all duration-200">
+          <h3 class="text-xl font-bold text-slate-900">Advanced</h3>
+          <p class="mt-2 text-3xl font-bold text-slate-900">$199<span class="text-base font-normal text-slate-500">/mo</span></p>
+          <p class="mt-2 text-slate-600 text-sm">Enterprise and custom workflows.</p>
+          <ul class="mt-6 space-y-3 text-slate-600">
+            <li class="flex items-center gap-2">✓ Unlimited usage</li>
+            <li class="flex items-center gap-2">✓ SSO & compliance</li>
+            <li class="flex items-center gap-2">✓ Dedicated success</li>
+          </ul>
+          <a href="/contact" class="mt-8 block text-center btn-secondary w-full">Contact sales</a>
+        </div>
+      </div>
+      <div class="mt-16 p-6 rounded-xl bg-teal-50/70 border border-teal-200">
+        <h3 class="font-semibold text-slate-900">Add-ons</h3>
+        <p class="mt-2 text-slate-600 text-sm">Integration support, custom models, and SLA upgrades available. <a href="/contact" class="text-teal-600 font-medium hover:underline">Get in touch</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-b from-slate-800 to-slate-900 text-slate-300 py-16 px-4 sm:px-6 lg:px-8 border-t border-teal-900/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12">
+        <div>
+          <a href="/" class="text-xl font-bold text-white">FlocCare</a>
+          <p class="mt-3 text-sm">AI-powered smart wound care visualization.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-3">Company</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/about" class="hover:text-white">About</a></li>
+            <li><a href="/contact" class="hover:text-white">Contact</a></li>
+            <li><a href="/faq" class="hover:text-white">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-3">Product</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/app" class="hover:text-white">Try it</a></li>
+            <li><a href="#pricing" class="hover:text-white">Pricing</a></li>
+            <li><a href="#features" class="hover:text-white">Features</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-3">Subscribe</h4>
+          <form class="flex gap-2 mt-2" onsubmit="return false;">
+            <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-500">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-slate-500">© FlocCare. All rights reserved.</p>
+        <div class="flex gap-6 text-sm">
+          <a href="/privacy" class="hover:text-white">Privacy</a>
+          <a href="/terms" class="hover:text-white">Terms</a>
+        </div>
+        <div class="flex gap-4 text-slate-500 text-sm">
+          <span>Award Winner</span>
+          <span>Healthcare AI</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      // When opened as file (file://), /app and /contact don't work — use relative paths
+      if (window.location.protocol === "file:") {
+        document.querySelectorAll('a[href="/app"]').forEach(function (a) {
+          a.setAttribute("href", "app.html");
+        });
+        document.querySelectorAll('a[href="/contact"]').forEach(function (a) {
+          a.setAttribute("href", "contact.html");
+        });
+        document.querySelectorAll('a[href="/request-demo"], a.nav-demo').forEach(function (a) {
+          a.setAttribute("href", "request-demo.html");
+        });
+        document.querySelectorAll('a[href="/signin"], a.nav-signin').forEach(function (a) {
+          a.setAttribute("href", "signin.html");
+        });
+        document.querySelectorAll('a.hero-demo').forEach(function (a) {
+          a.setAttribute("href", "app.html");
+        });
+      }
+    })();
+
+    // Hero typewriter: letter-by-letter animation
+    (function () {
+      var el = document.getElementById("hero-typewriter");
+      var cursor = document.getElementById("hero-cursor");
+      if (!el) return;
+      var text = el.getAttribute("data-text") || "Personalise Healthcare Communications with AI";
+      var i = 0;
+      var speed = 55;
+      function type() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else if (cursor) {
+          cursor.style.visibility = "hidden";
+        }
+      }
+      setTimeout(type, 400);
+    })();
+  </script>
+</body>
+</html>

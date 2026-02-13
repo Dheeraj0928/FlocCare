@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — FlocCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/" class="nav-logo">FlocCare</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/app">Try it</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="main content-page">
+      <header class="page-header">
+        <h1 class="page-title">Contact</h1>
+        <p class="page-desc">
+          Get in touch for demos, partnerships, or feedback.
+        </p>
+      </header>
+
+      <div class="content-block contact-block">
+        <div class="contact-card">
+          <h2>Email</h2>
+          <p>
+            <a href="mailto:hello@floccare.example">hello@floccare.example</a>
+          </p>
+        </div>
+        <div class="contact-card">
+          <h2>Feedback</h2>
+          <p>
+            Try the <a href="/app">app</a> and let us know what you’d like to
+            see next.
+          </p>
+        </div>
+      </div>
+
+      <div class="content-block" id="request-demo">
+        <h2>Send a message / Request demo</h2>
+        <form
+          class="contact-form"
+          action="mailto:hello@floccare.example"
+          method="get"
+          target="_blank"
+        >
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" />
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+          />
+          <label for="msg">Message</label>
+          <textarea
+            id="msg"
+            name="body"
+            placeholder="Your message or feedback..."
+          ></textarea>
+          <button type="submit" class="btn btn-cta btn-cta--light">
+            Send message
+          </button>
+        </form>
+        <p class="content-block-note">
+          Submitting opens your email client. Type your message there and send.
+        </p>
+      </div>
+
+      <div class="content-block content-block--cta">
+        <a href="/app" class="btn btn-cta">Try FlocCare</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <a href="/" class="site-footer-logo">FlocCare</a>
+        <ul class="site-footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/app">Try it</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+        <p class="site-footer-copy">© FlocCare. Prototype for demonstration.</p>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        if (window.location.hash === "#request-demo") {
+          var el = document.getElementById("request-demo");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+# -----------------------------
+# PYTHON / FASTAPI BACKEND
+# -----------------------------
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Build & distribution
+build/
+dist/
+*.egg-info/
+
+# FastAPI / Uvicorn temp files
+*.log
+
+# OpenCV temp files
+*.bmp
+*.tiff
+
+# -----------------------------
+# FRONTEND (HTML/CSS/JS)
+# -----------------------------
+
+# Node (if you ever install npm packages later)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist/
+build/
+
+# -----------------------------
+# PROJECT FOLDERS (LOCAL ONLY)
+# -----------------------------
+
+# Uploaded images (not needed in repo)
+uploads/
+
+# Processed images (auto-generated)
+outputs/
+
+# Large asset files (optional)
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/*.webp
+
+# If you want to keep only band-aid PNG, remove that line above.
+
+# -----------------------------
+# OS / EDITOR FILES
+# -----------------------------
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Python cache from IDEs
+.idea/
+

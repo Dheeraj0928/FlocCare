@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — FlocCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 600: '#0d9488', 700: '#0f766e' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; color: #fff; background: #0d9488; transition: background 0.2s; }
+    .btn-primary:hover { background: #0f766e; }
+    .input-field:focus { outline: none; border-color: #0d9488; box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15); }
+    .toggle-password { cursor: pointer; color: #64748b; }
+    .toggle-password:hover { color: #0d9488; }
+  </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-gradient-to-b from-teal-50/40 to-white min-h-screen">
+  <!-- Sticky Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="text-xl font-bold"><span class="text-slate-600">Floc</span><span class="text-teal-600">Care</span></a>
+        <div class="hidden md:flex items-center gap-8 flex-1 justify-center">
+          <a href="/#use-cases" class="text-slate-600 hover:text-teal-600 font-medium">Use Cases</a>
+          <a href="/#features" class="text-slate-600 hover:text-teal-600 font-medium">Blogs</a>
+          <a href="/#pricing" class="text-slate-600 hover:text-teal-600 font-medium">Pricing</a>
+          <a href="/contact" class="text-slate-600 hover:text-teal-600 font-medium">Careers</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="/signin" class="text-slate-600 hover:text-teal-600 font-medium">Sign in</a>
+          <a href="/request-demo" class="btn-primary text-sm py-2 px-5">Request Demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main: Centered sign-in card -->
+  <main class="pt-28 pb-20 px-4 flex flex-col items-center justify-center min-h-screen">
+    <div class="w-full max-w-md text-center">
+      <!-- Logo -->
+      <a href="/" class="inline-block mb-8">
+        <span class="text-4xl font-bold"><span class="text-slate-600">Floc</span><span class="text-teal-600">Care</span></span>
+      </a>
+      <h1 class="text-3xl font-bold text-slate-800 mb-8">Welcome</h1>
+
+      <!-- Sign-in form card -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 text-left">
+        <form id="signinForm" class="space-y-5" action="#" method="post">
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email <span class="text-red-500">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com"
+              class="input-field w-full px-4 py-3 rounded-lg border border-slate-200 bg-white text-slate-800 placeholder-slate-400 transition-colors" />
+          </div>
+          <div>
+            <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+            <div class="relative">
+              <input type="password" id="password" name="password" placeholder="••••••••"
+                class="input-field w-full px-4 py-3 pr-12 rounded-lg border border-slate-200 bg-white text-slate-800 placeholder-slate-400 transition-colors" />
+              <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 toggle-password" aria-label="Toggle password visibility">
+                <svg id="eyeOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <svg id="eyeClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 text-base">Sign In</button>
+        </form>
+      </div>
+
+      <p class="mt-6 text-sm text-slate-500">
+        Don't have an account? <a href="/request-demo" class="text-teal-600 font-medium hover:underline">Request a demo</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("signinForm");
+      var toggleBtn = document.getElementById("togglePassword");
+      var passwordInput = document.getElementById("password");
+      var eyeOpen = document.getElementById("eyeOpen");
+      var eyeClosed = document.getElementById("eyeClosed");
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener("click", function () {
+          var isPassword = passwordInput.type === "password";
+          passwordInput.type = isPassword ? "text" : "password";
+          if (eyeOpen && eyeClosed) {
+            eyeOpen.classList.toggle("hidden", !isPassword);
+            eyeClosed.classList.toggle("hidden", isPassword);
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          console.log("Sign in submitted (demo – no backend auth)");
+          alert("This is a demo. Sign-in is not connected to a backend yet.");
+        });
+      }
+
+      if (window.location.protocol === "file:") {
+        document.querySelectorAll('a[href="/signin"]').forEach(function (a) { a.setAttribute("href", "signin.html"); });
+        document.querySelectorAll('a[href="/request-demo"]').forEach(function (a) { a.setAttribute("href", "request-demo.html"); });
+      }
+    })();
+  </script>
+</body>
+</html>
